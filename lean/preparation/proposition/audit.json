@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The formal rational functions are defined before numerical specialization. A specialization at a pole is outside this setting.",
+      "clause": "coefficient-domain",
+      "conclusion": "These definitions supply K for coefficient equalities and R for the polynomial witness.",
+      "definitions": "R is MvPolynomial (Fin 4) ℤ. FractionRing R and the images of X 0, X 1, X 2, X 3 realize the four formal parameters in order.",
+      "dependencies": "Mathlib multivariate polynomials, integer domain instances and the fraction ring.",
+      "hypotheses": "The source’s polynomial numerator condition determines the integral coefficient ring. The equality of rational functions is read over its fraction field.",
+      "nonvacuity": "The polynomial ring over ℤ is a domain and injects into the fraction field. Each variable remains independent.",
+      "quantifiers": "The conjecture is an identity in four indeterminates. Fin 4 gives one coordinate for each of a,b,c,q.",
+      "scope_and_credit": "Kim and Stanton explicitly specify “in a,b,c,q with integer coefficients” in the concluding sentence. https://arxiv.org/html/2105.10096v3#S8.Thmthm4",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "r=0 gives the empty product 1, and r=1 gives 1−u.",
+      "clause": "finite-q-factorial",
+      "conclusion": "The Lean product gives exactly the finite q-shifted factorial used in the coefficients.",
+      "definitions": "The base v is q in the source notation, and each factor is 1 − u*v^j.",
+      "dependencies": "The paper adopts the standard series notation in §1. The finite product is DLMF equation 17.2.1.",
+      "hypotheses": "All factors live in K. The product is a finite operation.",
+      "nonvacuity": "In the actual series denominators the factors are 1−cq^j, 1−cq^(j+1), or 1−q^(j+1), all nonzero in K.",
+      "quantifiers": "For any natural degree r, Finset.range r contains precisely j=0,…,r−1.",
+      "scope_and_credit": "§1 reads “We use the standard notations for both hypergeometric series and basic hypergeometric series [14].” https://arxiv.org/html/2105.10096v3#S1.p8.1 https://dlmf.nist.gov/17.2.E1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both series have constant coefficient (1⋅1)/(1⋅1)=1.",
+      "clause": "basic-hypergeometric-series",
+      "conclusion": "The coefficient formula has both upper q-factorials and both lower factors, including the standard (q;q)_r.",
+      "definitions": "PowerSeries.mk gives [z^r]₂φ₁(A,B;C;Q,z)=(A;Q)_r(B;Q)_r/((C;Q)_r(Q;Q)_r). Two upper parameters and one lower parameter make the exponent s−r in the general DLMF convention zero, where its r counts the upper parameters minus one.",
+      "dependencies": "Mathlib PowerSeries.mk and DLMF 17.4.1 specialized to ₂φ₁.",
+      "hypotheses": "At the two source argument tuples the lower parameter is c or cq and the base is q. Every denominator factor is nonzero over K.",
+      "nonvacuity": "Polynomial monomials cq^j and q^(j+1) differ from 1. Invertibility follows in K and the series with constant coefficient 1 is a unit in K[[z]].",
+      "quantifiers": "The coefficient is supplied at every natural degree r, including r=0.",
+      "scope_and_credit": "Kim and Stanton use Gasper and Rahman’s standard notation through reference [14]. https://arxiv.org/html/2105.10096v3#S1.p8.1 https://dlmf.nist.gov/17.4.E1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both constant terms are 1, so γ′_0=1. At n=1 the single-shift coefficient is (a−c)(1−b)/((1−c)(1−cq)).",
+      "clause": "single-shift-quotient",
+      "conclusion": "Multiplication by (phi a b c q)⁻¹ and coefficient extraction give γ′_n.",
+      "definitions": "The source display is ∑_{n≥0} γ′_n(a,b,c)z^n = ₂φ₁(aq,b;cq;q,z) / ₂φ₁(a,b;c;q,z). Lean shifts a and c in the numerator and retains b and q in both series.",
+      "dependencies": "Mathlib’s power series multiplication, inverse and coefficient map, applied to the ₂φ₁ defined above.",
+      "hypotheses": "The denominator formal series has constant coefficient 1 by the empty product. The formal inverse is therefore the multiplicative inverse of a unit.",
+      "nonvacuity": "The unit condition holds for the actual denominator, so this definition represents the ordinary formal quotient.",
+      "quantifiers": "The displayed sum covers n≥0. PowerSeries.coeff extracts each corresponding natural coefficient.",
+      "scope_and_credit": "Conjecture 8.4 display S8.Ex8. Lemma 5.7 identifies the same quotient as Heine’s fraction. Conjecture 8.3 uses bq in the numerator. https://arxiv.org/html/2105.10096v3#S8.Thmthm4 https://arxiv.org/html/2105.10096v3#S5.Thmthm7",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=0 the exponent is n+1. At k=n the exponent is 1. For n=0 the sole factor is 1−c.",
+      "clause": "prescribed-floor-product",
+      "conclusion": "The common denominator is exactly the displayed product with the specified exponents.",
+      "definitions": "The source denominator is the product ∏_{k=0}^n(1−cq^k)^⌊(n+1)/(k+1)⌋. With natural inputs and k+1>0, Lean’s natural division is the displayed floor.",
+      "dependencies": "Finite products, natural division and powers in the fraction field.",
+      "hypotheses": "q and c are independent indeterminates, so 1−cq^k maps to a nonzero element of K for all k.",
+      "nonvacuity": "Each factor is nonzero and the product is nonzero in K. The formula permits cancellation and imposes no reduced-denominator or minimality condition.",
+      "quantifiers": "For each n, Finset.range (n+1) contains exactly 0≤k≤n.",
+      "scope_and_credit": "Conjecture 8.4 display S8.Ex9 gives the exact exponents and product limits. https://arxiv.org/html/2105.10096v3#S8.Thmthm4",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=0 take P′_0=1, with both sides 1/(1−c). All higher indices are included by the outer quantifier.",
+      "clause": "integral-polynomial-identity",
+      "conclusion": "Lean asserts the source equality γ′_n(a,b,c)/(1−c) = P′_n(a,b,c)/∏_{k=0}^n(1−cq^k)^⌊(n+1)/(k+1)⌋ for every index.",
+      "definitions": "The original ends “for some polynomial P′ₙ(a,b,c) in a,b,c,q with integer coefficients.” algebraMap embeds precisely such a polynomial into K.",
+      "dependencies": "The preceding quotient, natural floor product, fraction-field embedding and equality.",
+      "hypotheses": "Both 1−c and the prescribed denominator are nonzero in K. The source requires integer coefficients, with arbitrary signs.",
+      "nonvacuity": "The left factor and right denominator are nonzero. Requiring a witness in R imposes integral polynomiality after clearing the specified denominator.",
+      "quantifiers": "The sum’s range n≥0 and the indexed P′_n give ∀ n : ℕ, ∃ P : R. The polynomial may depend on n.",
+      "scope_and_credit": "Kim and Stanton’s 2021 Conjecture 8.4 and 2020 Conjecture 7.3 state the same display and final sentence. https://arxiv.org/html/2105.10096v3#S8.Thmthm4 https://arxiv.org/html/2006.08120v1#S7.Thmthm3",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "992642382b279ecb4f3dedd3bfc86dc68f705e738e2d02c7feacdc35d24887e5",
+  "repository": "lean4human/L4H-20261207-224145-A1FA-KimStantonConjecture84HeineQuotientDenominator",
+  "reviewer_operation": "site-review-tpm3Mpb_2TsEsfjyKrpNsB0EGrxman4i58BIvaf6chM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I read Kim and Stanton’s fixed arXiv:2105.10096v3, checked the two Conjecture 8.4 displays and the integer-polynomial sentence against the frozen manuscript and Target.lean, and used §1 and DLMF to fix the series normalization. The first display is ∑_{n≥0}γ′_n(a,b,c)z^n=₂φ₁(aq,b;cq;q,z)/₂φ₁(a,b;c;q,z). The second is γ′_n(a,b,c)/(1−c)=P′_n(a,b,c)/∏_{k=0}^n(1−cq^k)^⌊(n+1)/(k+1)⌋, followed by “for some polynomial P′ₙ(a,b,c) in a,b,c,q with integer coefficients.” The formal-series reading gives the source coefficients with the stated unit and no extra hypotheses. The original coefficient at n=0 and both endpoints of the product are present. ArXiv:2006.08120v1, Conjecture 7.3, repeats the same formulas and supplies the 2020 credit. https://arxiv.org/html/2105.10096v3#S8.Thmthm4 https://arxiv.org/html/2006.08120v1#S7.Thmthm3",
+  "source_digest": "5d7872c25b519688c7aa34d42ef9c63af816ea5adf765d94eb5a037ea33e2e1e",
+  "target_id": "proposition"
+}
