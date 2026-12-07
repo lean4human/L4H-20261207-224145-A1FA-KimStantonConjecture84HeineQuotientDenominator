@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261207-224145-A1FA-KimStantonConjecture84HeineQuotientDenominator",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Write\n$$\n(u;q)_r=\\prod_{j=0}^{r-1}(1-uq^j),\\qquad\n {}_2\\phi_1(A,B;C;q,z)=\\sum_{r\\ge0}\\frac{(A;q)_r(B;q)_r}{(C;q)_r(q;q)_r}z^r.\n$$\nDefine the coefficients $\\gamma'_n$ by\n$$\n\\sum_{n\\ge0}\\gamma'_n z^n=\\frac{{}_2\\phi_1(aq,b;cq;q,z)}{{}_2\\phi_1(a,b;c;q,z)}.\n$$\nShow that for every $n\\ge0$ there is a polynomial $P'_n\\in\\mathbb Z[a,b,c,q]$ such that\n$$\n\\frac{\\gamma'_n}{1-c}\n=\\frac{P'_n}{\\displaystyle\\prod_{k=0}^{n}(1-cq^k)^{\\left\\lfloor (n+1)/(k+1)\\right\\rfloor}}.\n$$",
+          "title": "Kim–Stanton Conjecture 8.4 on the denominator of Heine’s contiguous quotient",
+          "value": "The identity gives a uniform denominator for every coefficient of the quotient after division by $1-c$. It bounds the pole orders at the factors $1-cq^k$ and requires the resulting numerator to belong to the integer polynomial ring in all four parameters."
+        },
+        "zh": {
+          "statement": "记\n$$\n(u;q)_r=\\prod_{j=0}^{r-1}(1-uq^j),\\qquad\n {}_2\\phi_1(A,B;C;q,z)=\\sum_{r\\ge0}\\frac{(A;q)_r(B;q)_r}{(C;q)_r(q;q)_r}z^r.\n$$\n由下式定义系数 $\\gamma'_n$：\n$$\n\\sum_{n\\ge0}\\gamma'_n z^n=\\frac{{}_2\\phi_1(aq,b;cq;q,z)}{{}_2\\phi_1(a,b;c;q,z)}.\n$$\n证明对每个 $n\\ge0$，都存在多项式 $P'_n\\in\\mathbb Z[a,b,c,q]$ 使得\n$$\n\\frac{\\gamma'_n}{1-c}\n=\\frac{P'_n}{\\displaystyle\\prod_{k=0}^{n}(1-cq^k)^{\\left\\lfloor (n+1)/(k+1)\\right\\rfloor}}.\n$$",
+          "title": "Kim–Stanton 猜想 8.4：Heine 邻接商的系数分母",
+          "value": "该等式为邻接商的每个系数除以 $1-c$ 后给出统一的分母公式，约束各因子 $1-cq^k$ 处的极点阶数，并要求相应分子属于四变量整系数多项式环。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jang Soo Kim",
+          "Dennis Stanton"
+        ],
+        "locator": "arXiv:2105.10096v3, §8, Conjecture 8.4, printed pp. 22–23. Standard series notation is cited at the end of §1.",
+        "path": "README.md",
+        "prior_credit": "Kim and Stanton state the same denominator conjecture in their 2020 preprint (Conjecture 7.3) and their 2021 preprint (Conjecture 8.4). Lemma 5.7 of the 2021 preprint gives Heine’s continued fraction for this quotient. The TrureTuring reference gives a Lean proof for all coefficient indices.",
+        "revision": "aaaaf6a299056bba55f1440db3cb68188964e584",
+        "sha256": "5d7872c25b519688c7aa34d42ef9c63af816ea5adf765d94eb5a037ea33e2e1e"
+      },
+      "state": "preparing",
+      "target_digest": "559d20027e8f4a4554c9916461c53396e8b641be7b5ca4c9ecf15763a01df984"
+    }
+  }
 }
