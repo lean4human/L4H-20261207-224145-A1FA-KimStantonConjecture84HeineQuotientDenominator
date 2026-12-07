@@ -24,6 +24,30 @@
           "value": "该等式为邻接商的每个系数除以 $1-c$ 后给出统一的分母公式，约束各因子 $1-cq^k$ 处的极点阶数，并要求相应分子属于四变量整系数多项式环。"
         }
       },
+      "review": {
+        "boundary_cases": "r=0 makes every shifted factorial 1. The quotient has constant coefficient 1. For n=0, D_0=1−c and P′_0=1. The product includes both k=0 and k=n.",
+        "correspondence": {
+          "conclusion": "For every n≥0 there is an integer polynomial P′_n with γ′_n/(1−c)=P′_n/D_n in the fraction field.",
+          "correspondence": "The quantifier order, coefficient extraction, formal series inverse, parameter shifts, extra division by 1−c, inclusive endpoints, Nat division and integral polynomial witness match both frozen-language readings and the fixed paper.",
+          "definitions": "R=ℤ[a,b,c,q], K=Frac(R), q-shifted factorial by the finite product, ₂φ₁ by its standard coefficient formula, γ′ by the single-upper-shift quotient, and D by the inclusive product with floor exponents.",
+          "hypotheses": "The four parameters are indeterminates and the series variable is formal. No numerical, analytic-convergence, sign, or lower-bound-on-n hypothesis is imposed.",
+          "reviewer": "site-review-tpm3Mpb_2TsEsfjyKrpNsB0EGrxman4i58BIvaf6chM",
+          "scope": "All of Conjecture 8.4. The simultaneous shift in Conjecture 8.3 and the distinct neighboring open problems have separate statements.",
+          "source_statement": "ArXiv:2105.10096v3, §8, Conjecture 8.4, printed pp. 22–23. Its consecutive displays define the γ′_n generating function and assert the prescribed denominator with “for some polynomial P′ₙ(a,b,c) in a,b,c,q with integer coefficients.” https://arxiv.org/html/2105.10096v3#S8.Thmthm4"
+        },
+        "dependencies": "The frozen target imports only Mathlib’s integer, multivariate polynomial domain and power series inverse modules. The fixed topic environment uses Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The source notation is given in §1 through Gasper and Rahman, with formulas corroborated by DLMF 17.2.1 and 17.4.1.",
+        "domains": "Naturals for n,r,k,j, integer polynomials in four variables for P, fraction field K for coefficients, and PowerSeries K for formal series in z.",
+        "evidence": {
+          "audit_sha256": "74fe99a7a1b36358a33cfb1076a044a5f4dff038d7b20d1ee41a2bcf783e09a8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "992642382b279ecb4f3dedd3bfc86dc68f705e738e2d02c7feacdc35d24887e5"
+        },
+        "nonvacuity": "The original coefficient denominators use only 1−cq^j, 1−cq^(j+1), and 1−q^(j+1), all nonzero in K. The denominator series is a unit. The two displayed divisions are by nonzero elements. The polynomiality claim is substantive at arbitrary degree.",
+        "preparer": "site-publication-aaaaf6a299056bba55f1440db3cb68188964e584",
+        "reviewer": "site-review-tpm3Mpb_2TsEsfjyKrpNsB0EGrxman4i58BIvaf6chM",
+        "source_sha256": "5d7872c25b519688c7aa34d42ef9c63af816ea5adf765d94eb5a037ea33e2e1e",
+        "target_digest": "559d20027e8f4a4554c9916461c53396e8b641be7b5ca4c9ecf15763a01df984"
+      },
       "source": {
         "authors": [
           "Jang Soo Kim",
@@ -35,7 +59,7 @@
         "revision": "aaaaf6a299056bba55f1440db3cb68188964e584",
         "sha256": "5d7872c25b519688c7aa34d42ef9c63af816ea5adf765d94eb5a037ea33e2e1e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "559d20027e8f4a4554c9916461c53396e8b641be7b5ca4c9ecf15763a01df984"
     }
   }
